@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargovision &mdash; Seguridad en movimiento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles-cargovision.css">
+</head>
+<body>
+
+    <!--NAVBAR -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <img src="img/Logo%20Cargovision%20Transparente%20.png" alt="Cargovision" loading="eager" decoding="async">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero"     class="nav-link active">Inicio</a></li>
+                <li><a href="#about"    class="nav-link">Nosotros</a></li>
+                <li><a href="#problems" class="nav-link">Soluciones</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#benefits" class="nav-link">Beneficios</a></li>
+                <li><a href="#contact"  class="nav-link nav-cta">Contacto</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!--HERO -->
+    <section id="hero" class="hero">
+        <div class="hero-bg">
+            <img src="img/hero.jpeg" alt="Cargovision en accion" class="hero-img" loading="eager" decoding="async">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    <span>Plataforma de streaming para transporte</span>
+                </div>
+                <h1 class="hero-title">
+                    Seguridad para tu carga <br>
+                    <span class="hero-title-accent">en tiempo real.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Supervisa, previene y controla cada viaje desde cualquier lugar.
+                </p>
+                <!--<div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Comenzar ahora</a>
+                    <a href="#features" class="btn btn-ghost">Ver demo <span class="btn-arrow">&#8594;</span></a>
+                </div> -->
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Monitoreo en vivo</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Desde tu celular</span>
+                </div>
+            </div>
+        </div>
+       
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="about">
+
+        <!-- Floating gallery (z:0) -->
+        <div class="about-gallery" id="aboutGallery" aria-hidden="true"></div>
+
+        <!-- Soft blur strip behind text (z:1) -->
+        <div class="about-blur-center" aria-hidden="true"></div>
+
+        <!-- Text content (z:2) -->
+        <div class="about-content">
+            <p class="about-eyebrow">Nosotros</p>
+            <h2 class="about-title">
+                Seguridad para tu carga<br>
+                <span class="about-title-accent">en tiempo real.</span>
+            </h2>
+            <p class="about-body">
+               CargoVisión es una solución de seguridad en tiempo real para el transporte de carga. 
+            </p>
+            <p class="about-body">
+                Permite monitorear visualmente el estado y ubicación de camiones mediante transmisión de video en 
+               vivo desde dispositivos móviles de los conductores.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- PROBLEMAS & SOLUCIONES -->
+    <section id="problems" class="ps-section">
+
+        <!-- PROBLEMS HALF -->
+        <div class="ps-problems">
+            <div class="ps-container">
+
+                <div class="ps-header" data-reveal>
+                    <p class="ps-eyebrow">El desaf&#237;o</p>
+                    <h2 class="ps-title">
+                        El transporte de carga<br>
+                        <span class="ps-title-accent">enfrenta desaf&#237;os reales.</span>
+                    </h2>
+                    <p class="ps-lead">
+                        CargoVisi&#243;n surge como respuesta a las brechas cr&#237;ticas que afectan
+                        diariamente la seguridad del transporte de carga en Chile y la regi&#243;n.
+                    </p>
+                </div>
+
+                <div class="ps-cards">
+
+                    <div class="ps-card" data-reveal data-delay="0">
+                        <span class="ps-card-num">01</span>
+                        <div class="ps-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <h3 class="ps-card-title">Robos y portonazos</h3>
+                        <p class="ps-card-body">Los asaltos en trayecto generan p&#233;rdidas millonarias. Sin registro visual, la evidencia para denuncias es m&#237;nima o inexistente.</p>
+                    </div>
+
+                    <div class="ps-card" data-reveal data-delay="1">
+                        <span class="ps-card-num">02</span>
+                        <div class="ps-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                                <line x1="1" y1="1" x2="23" y2="23"/>
+                            </svg>
+                        </div>
+                        <h3 class="ps-card-title">Falta de visibilidad</h3>
+                        <p class="ps-card-body">Los operadores no pueden monitorear en tiempo real qu&#233; ocurre con sus veh&#237;culos, creando puntos ciegos durante toda la ruta.</p>
+                    </div>
+
+                    <div class="ps-card" data-reveal data-delay="2">
+                        <span class="ps-card-num">03</span>
+                        <div class="ps-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <h3 class="ps-card-title">Incidentes sin evidencia</h3>
+                        <p class="ps-card-body">Verificar paradas no autorizadas, accidentes o tiempos de detenci&#243;n es imposible sin un sistema de registro continuo y confiable.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- SOLUTION HALF -->
+        <div class="ps-solution">
+            <div class="ps-container">
+                <div class="ps-sol-grid">
+
+                    <div class="ps-sol-text" data-reveal>
+                        <p class="ps-eyebrow ps-eyebrow--light">La soluci&#243;n</p>
+                        <h2 class="ps-sol-title">
+                            Control visual<br>
+                            <span class="ps-sol-accent">en tiempo real.</span>
+                        </h2>
+                        <p class="ps-sol-body">
+                            CargoVisi&#243;n convierte el celular del conductor en una c&#225;mara de seguridad profesional.
+                            Transmite en vivo, almacena la información y permite revisiones posteriores, sin necesidad de hardware adicional.
+                        </p>
+                        <ul class="ps-sol-list">
+                            <li><span class="ps-sol-check">&#10003;</span>Streaming dual desde el celular del conductor</li>
+                            <li><span class="ps-sol-check">&#10003;</span>Panel web para monitorear toda tu flota</li>
+                            <li><span class="ps-sol-check">&#10003;</span>Registro continuo como evidencia legal</li>
+                        </ul>
+                    </div>
+
+                    <div class="ps-sol-visual" data-reveal data-delay="1">
+                        <div class="ps-player">
+                            <div class="ps-player-topbar">
+                                <div class="ps-live-badge"><span class="ps-live-dot"></span>EN VIVO</div>
+                                
+                            </div>
+                            <div class="ps-player-screen">
+                                <video poster="img/professional-female-driver-with-van-wagon-car.jpg"
+                                       autoplay muted loop playsinline class="ps-video"
+                                       aria-label="Demo streaming en vivo CargoVisi&#243;n">
+                                    <source src="img/Cargovision.camaras.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <div class="ps-scanlines" aria-hidden="true"></div>
+                                <div class="ps-corner ps-corner--tl"></div>
+                                <div class="ps-corner ps-corner--tr"></div>
+                                <div class="ps-corner ps-corner--bl"></div>
+                                <div class="ps-corner ps-corner--br"></div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!--FEATURES (placeholder) -->
+    <section id="features" class="section-placeholder">
+        <div class="placeholder-label">Features</div>
+    </section>
+
+    <!--BENEFICIOS (placeholder) -->
+    <section id="benefits" class="section-placeholder">
+        <div class="placeholder-label">Beneficios</div>
+    </section>
+
+    <!--CONTACTO (placeholder) -->
+    <section id="contact" class="section-placeholder">
+        <div class="placeholder-label">Formulario de Contacto</div>
+    </section>
+
+    <!--FOOTER (placeholder) -->
+    <footer id="footer" class="section-placeholder section-footer">
+        <div class="placeholder-label">Footer</div>
+    </footer>
+
+    <script src="script-cargovision.js"></script>
+</body>
+</html>
