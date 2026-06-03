@@ -594,7 +594,7 @@ ul   { list-style:none; }
 .about {
     position: relative;
     background: #ffffff;
-    min-height: 100vh;
+    min-height: 60vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -773,15 +773,16 @@ ul   { list-style:none; }
 }
 
 .ps-header {
-    max-width: 640px;
-    margin-bottom: 60px;
+    max-width: 700px;
+   
+    text-align: left;
 }
 
 .ps-title {
     font-family: var(--font-title);
-    font-size: clamp(2rem, 3.2vw, 2.7rem);
+    font-size: clamp(3rem, 4.8vw, 5rem);
     font-weight: 700;
-    line-height: 1.14;
+    line-height: 0.95;
     color: var(--prussian-blue);
     letter-spacing: -0.022em;
     margin-bottom: 20px;
@@ -792,11 +793,14 @@ ul   { list-style:none; }
 }
 
 .ps-lead {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.8;
-    color: #4b5563;
+    max-width: 900px;
+        color: #4b5563;
+    margin: 60px auto 0;
+    padding-top: 35px;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    font-size: 1.1rem;
+    line-height: 1.9;
+    text-align: center;
 }
 
 /* ── Problem cards ── */
@@ -808,8 +812,11 @@ ul   { list-style:none; }
 
 .ps-card {
     position: relative;
-    background: #f8fafc;
-    border: 1px solid #e8edf5;
+    background: #ffffff;
+    box-shadow:
+        0 8px 24px rgba(0,0,0,0.05),
+        0 1px 3px rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.04);
     border-radius: 20px;
     padding: 36px 30px 32px;
     overflow: hidden;
@@ -838,13 +845,16 @@ ul   { list-style:none; }
 .ps-card:hover::before { opacity: 1; }
 
 .ps-card-num {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+
     font-family: var(--font-title);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: rgba(14,107,168,0.4);
-    display: block;
-    margin-bottom: 18px;
+    font-size: 5.5rem;
+    font-weight: 800;
+
+    color: rgba(14,107,168,0.14);
+    line-height: 1;
 }
 
 .ps-card-icon {
@@ -878,21 +888,31 @@ ul   { list-style:none; }
 
 /* ─────────────────────────────── SOLUTION ── */
 .ps-solution {
-    background: var(--prussian-blue);
-    padding: 90px 0 110px;
     position: relative;
-    overflow: hidden;
+    background: var(--prussian-blue);
+    margin-top: 140px;
+    padding: 100px 0 120px;
 }
 
-/* Gradient blend from problems (white) into solution (navy) */
+
 .ps-solution::before {
     content: '';
     position: absolute;
-    top: -2px; left: 0; right: 0;
-    height: 90px;
-    background: linear-gradient(to bottom, #ffffff 0%, var(--prussian-blue) 100%);
-    pointer-events: none;
-    z-index: 0;
+    transform: translateY(1px);
+    top: -120px;
+    left: 0;
+
+    width: 100%;
+    height: 120px;
+
+    background: var(--prussian-blue);
+
+    clip-path: polygon(
+        0 100%,
+        100% 70%,
+        100% 100%,
+        0 100%
+    );
 }
 
 /* Ambient glow bottom-right */
@@ -979,20 +999,32 @@ ul   { list-style:none; }
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: visible;
 }
 
 .ps-player {
     width: 100%;
-    max-width: 480px;
+    max-width: 720px;
+
     border-radius: 18px;
     overflow: hidden;
+
     background: #060b18;
+
     border: 1px solid rgba(166,225,250,0.09);
+
+    transform:
+        perspective(1800px)
+        rotateY(-14deg)
+        rotateX(4deg);
+
+    transform-style: preserve-3d;
+
     box-shadow:
-        0 0 0 1px rgba(14,107,168,0.12),
-        0 32px 80px rgba(0,0,0,0.60),
-        0 0 70px rgba(14,107,168,0.14);
+        0 40px 100px rgba(0,0,0,0.55),
+        0 0 80px rgba(14,107,168,0.18);
 }
+
 
 .ps-player-topbar {
     display: flex;
