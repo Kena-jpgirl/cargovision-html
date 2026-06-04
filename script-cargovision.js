@@ -178,4 +178,41 @@
         setInterval(tick, 1000);
     }());
 
+    // ── Contact form: prevent default & show success state ───
+    (function initContactForm() {
+        var form = document.getElementById('contactForm');
+        if (!form) return;
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            var btn = form.querySelector('.contact-submit');
+            if (!btn) return;
+
+            // Simple required-field validation
+            var required = form.querySelectorAll('[required]');
+            var valid = true;
+            required.forEach(function (field) {
+                field.style.borderColor = '';
+                if (!field.value.trim()) {
+                    field.style.borderColor = 'rgba(255,77,77,0.65)';
+                    valid = false;
+                }
+            });
+            if (!valid) return;
+
+            // Success feedback
+            btn.textContent = '¡Solicitud enviada!';
+            btn.style.background = 'rgba(14,107,168,0.85)';
+            btn.disabled = true;
+
+            setTimeout(function () {
+                btn.textContent = 'Solicitar demostración';
+                btn.style.background = '';
+                btn.disabled = false;
+                form.reset();
+            }, 4000);
+        });
+    }());
+
 }());
