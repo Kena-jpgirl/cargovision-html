@@ -10,24 +10,54 @@
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
-    // ── Hamburger toggle ──────────────────────────────────────
+    // ── Hamburger toggle with backdrop ────────────────────────
     const hamburger = document.getElementById('hamburger');
     const navLinks  = document.getElementById('navLinks');
+    const navBackdrop = document.getElementById('navBackdrop');
 
-    hamburger.addEventListener('click', function () {
-        const isOpen = hamburger.classList.toggle('open');
-        navLinks.classList.toggle('open', isOpen);
-        document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-
-    // Close mobile menu when a link is clicked
-    navLinks.querySelectorAll('.nav-link').forEach(function (link) {
-        link.addEventListener('click', function () {
+    // Only setup if elements exist
+    if (hamburger && navLinks && navBackdrop) {
+        // Helper function to close menu
+        function closeMenu() {
             hamburger.classList.remove('open');
             navLinks.classList.remove('open');
+            navBackdrop.classList.remove('open');
             document.body.style.overflow = '';
+            hamburger.setAttribute('aria-expanded', 'false');
+        }
+
+        // Toggle menu on hamburger click
+        hamburger.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = hamburger.classList.toggle('open');
+            navLinks.classList.toggle('open', isOpen);
+            navBackdrop.classList.toggle('open', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+            hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         });
-    });
+
+        // Close menu when a link is clicked
+        navLinks.querySelectorAll('.nav-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+                closeMenu();
+            });
+        });
+
+        // Close menu when backdrop is clicked
+        navBackdrop.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMenu();
+        });
+
+        // Close menu when Escape key is pressed
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && hamburger.classList.contains('open')) {
+                closeMenu();
+            }
+        });
+    }
 
     // ── Active nav link on scroll (IntersectionObserver) ──────
     const sections = document.querySelectorAll('section[id], footer[id]');
@@ -216,3 +246,38 @@
     }());
 
 }());
+
+
+
+const form = document.getElementById('contactForm');
+const phone= document.getElementById('cf-phone');
+const email= document.getElementById('cf-email');
+
+phone.addEventListener('input', () =>{
+    if (phone.validity.patternMismatch) {
+        phone.setCustomValidity('Por favor, ingresa un número de teléfono válido.');
+    } else {
+        phone.setCustomValidity('');
+    }
+});
+
+
+email.addEventListener('input', () =>{
+    if (email.validity.typeMismatch) {
+        email.setCustomValidity('Por favor, ingresa una dirección de correo electrónico válida.');
+    } else {        
+        email.setCustomValidity('');
+    }
+});
+
+
+phone.addEventListener('input', () => {
+    phone.value = phone.value.replace(/[^+\d\s]/g, '');
+    if (phone.validity.patternMismatch) {
+        phone.setCustomValidity('Por favor, ingresa un número de teléfono válido.');
+    } else {
+        phone.setCustomValidity('');
+    }
+
+    
+});
